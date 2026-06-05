@@ -1,0 +1,60 @@
+<div class="relative min-h-screen bg-base-200 text-base-content">
+  <app-sidebar
+    [isCollapsed]="isSidebarCollapsed"
+    [isMobileOpen]="isSidebarMobileOpen"
+    (toggleCollapse)="toggleSidebarCollapse()"
+    (closeMobile)="closeMobileSidebar()"
+  ></app-sidebar>
+
+  <button
+    *ngIf="isSidebarMobileOpen"
+    type="button"
+    class="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-[1px] lg:hidden"
+    (click)="closeMobileSidebar()"
+    aria-label="Close sidebar overlay"
+  ></button>
+
+  <header
+    class="sticky top-0 z-30 flex items-center justify-between border-b border-base-300 bg-base-100 px-4 py-3 lg:hidden"
+  >
+    <button
+      type="button"
+      class="btn btn-ghost btn-sm"
+      (click)="toggleMobileSidebar()"
+      aria-label="Open sidebar"
+    >
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+
+    <div class="text-sm font-bold tracking-wide text-base-content">MedFlow</div>
+    <div class="w-9"></div>
+  </header>
+
+  <main
+    class="min-h-screen p-4 pt-3 transition-all duration-300 sm:p-6 sm:pt-4"
+    [ngClass]="isSidebarCollapsed ? 'lg:ml-20' : 'lg:ml-64'"
+  >
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Floating Theme Toggle -->
+  <button
+    (click)="toggleTheme()"
+    class="group fixed bottom-6 right-6 z-100 flex h-12 w-12 items-center justify-center rounded-full bg-slate-800 text-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] outline-none transition-all duration-300 hover:scale-110 hover:shadow-[0_8px_30px_rgba(13,148,136,0.3)] dark:bg-white dark:text-slate-900 sm:bottom-8 sm:right-8 sm:h-14 sm:w-14"
+    [attr.aria-label]="
+      isDarkMode() ? 'Switch to light mode' : 'Switch to dark mode'
+    "
+  >
+    <span
+      class="material-symbols-outlined text-2xl transition-transform duration-500 ease-in-out group-hover:rotate-360 sm:text-[28px]"
+    >
+      {{ isDarkMode() ? "light_mode" : "dark_mode" }}
+    </span>
+    <!-- Tooltip -->
+    <div
+      class="pointer-events-none absolute right-full mr-4 translate-x-2 whitespace-nowrap rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-md transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 dark:bg-slate-700"
+    >
+      {{ isDarkMode() ? "Light Mode" : "Dark Mode" }}
+    </div>
+  </button>
+</div>
